@@ -14,7 +14,7 @@ const AdminPanel = () => {
   // Security: Kick out if not admin email
   useEffect(() => {
     const user = auth.currentUser;
-    if (!user || user.email !== "admin@campuslink.com") {
+    if (!user || user.email !== import.meta.env.VITE_ADMIN_EMAIL) {
         navigate("/");
     }
   }, [navigate]);

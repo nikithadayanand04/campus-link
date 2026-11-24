@@ -10,20 +10,17 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
-  // --- ADMIN CREDENTIALS ---
-  const ADMIN_EMAIL = "admin@campuslink.com";
-  const ADMIN_DEFAULT_PASS = "power123!"; 
+  // --- ADMIN ACCOUNT ---
+  // The admin email comes from .env (VITE_ADMIN_EMAIL). Its password is checked by
+  // Firebase Authentication, never stored in the code.
+  const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
       // 1. ADMIN LOGIN
-      if (email === ADMIN_EMAIL) {
-        if (password !== ADMIN_DEFAULT_PASS) {
-            alert("Invalid Admin Password");
-            return;
-        }
+      if (ADMIN_EMAIL && email === ADMIN_EMAIL) {
         await signInWithEmailAndPassword(auth, email, password);
         console.log("Admin logged in, redirecting...");
         navigate('/admin'); 

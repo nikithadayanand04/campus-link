@@ -120,7 +120,7 @@ export const AuthProvider = ({ children }) => {
              // --- BLACKLIST CHECK END ---
 
              // Proceed only if email is verified (or if it's the specific admin bypassing)
-             if(firebaseUser.emailVerified || data.email === "admin@campuslink.com") {
+             if(firebaseUser.emailVerified || (import.meta.env.VITE_ADMIN_EMAIL && data.email === import.meta.env.VITE_ADMIN_EMAIL)) {
                 setUser({ uid: firebaseUser.uid, ...data, verified: true });
                 
                 // Safety: If user is logged in but has no timestamp (old session), start the timer now
